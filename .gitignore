@@ -1,0 +1,12 @@
+# Rust / Cargo
+/target
+**/*.rs.bk
+
+# Tauri generated
+/src-tauri/gen
+/dist
+
+# OS / editor
+Thumbs.db
+.DS_Store
+CLAUDE.md
