@@ -1,0 +1,68 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ares-core",
+    "crates/ares-render",
+    "crates/ares-config",
+    "crates/ares-app",
+    "src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Ares contributors"]
+repository = "https://github.com/example/ares"
+
+[workspace.dependencies]
+# Internal crates
+ares-core = { path = "crates/ares-core" }
+ares-render = { path = "crates/ares-render" }
+ares-config = { path = "crates/ares-config" }
+ares-app = { path = "crates/ares-app" }
+
+# Async
+tokio = { version = "1", features = ["full"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+base64 = "0.22"
+
+# Terminal
+portable-pty = "0.8"
+vte = "0.13"
+
+# Rendering
+wgpu = "22"
+fontdue = "0.9"
+bytemuck = { version = "1", features = ["derive"] }
+raw-window-handle = "0.6"
+
+# File watching
+notify = "6.1"
+
+# HTTP (usage monitoring)
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+# Win32 interop
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+] }
+
+# Utilities
+anyhow = "1"
+thiserror = "1"
+dirs = "5"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ares</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Tab bar -->
+      <header id="tabbar">
+        <div id="tabs"></div>
+        <button id="new-tab" class="icon-btn" title="New tab (Ctrl+T)">+</button>
+        <div class="spacer"></div>
+        <div id="agent-wrap">
+          <button id="agent-btn" class="agent-btn" title="Launch agent (Ctrl+Shift+A)">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M13 2 L3 14 h7 l-1 8 L19 10 h-7 z" fill="currentColor" />
+            </svg>
+            <span>Agent</span>
+          </button>
+          <div id="agent-menu" class="menu hidden">
+            <button class="menu-item" data-agent="claude">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M8 15 L12 7 L16 15 M9.5 12 H14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <span>Claude</span>
+            </button>
+            <button class="menu-item" data-agent="copilot">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M4 13 c0-3 3-5 8-5 s8 2 8 5 v2 c0 2-3 4-8 4 s-8-2-8-4 z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                <circle cx="9.5" cy="13.5" r="1.4" fill="currentColor"/>
+                <circle cx="14.5" cy="13.5" r="1.4" fill="currentColor"/>
+              </svg>
+              <span>Copilot</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Body: sidebar + terminal -->
+      <main id="body">
+        <aside id="sidebar">
+          <div class="sidebar-header">
+            <span id="sidebar-title">Files</span>
+            <button id="refresh-files" class="icon-btn small" title="Refresh">⟳</button>
+          </div>
+          <div id="file-tree"></div>
+        </aside>
+        <section id="terminal-area">
+          <div id="panes"></div>
+        </section>
+      </main>
+
+      <!-- Status bar -->
+      <footer id="statusbar">
+        <span id="status-shell">shell: —</span>
+        <span class="sep">·</span>
+        <span id="status-cwd">cwd: —</span>
+        <div class="spacer"></div>
+        <span id="status-claude">Claude: —</span>
+        <span class="sep">·</span>
+        <span id="status-copilot">Copilot: —</span>
+      </footer>
+    </div>
+    <script src="terminal.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

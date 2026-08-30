@@ -1,0 +1,25 @@
+[package]
+name = "ares"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Ares — GPU-accelerated terminal emulator"
+default-run = "ares"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+ares-app.workspace = true
+ares-core.workspace = true
+ares-config.workspace = true
+tauri = { version = "2", features = [] }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[features]
+# Enable to embed production assets; default uses the dev server in `cargo tauri dev`.
+custom-protocol = ["tauri/custom-protocol"]
